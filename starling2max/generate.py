@@ -121,7 +121,8 @@ def main(argv: list[str] | None = None) -> int:
         return 0
     
     write(render_all(), args.out)
-    summary(load_params())
+    for name in model_names():
+        summary(load_params(name))
 
     return 0
 

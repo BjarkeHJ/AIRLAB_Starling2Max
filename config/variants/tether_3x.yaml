@@ -1,0 +1,29 @@
+# config/variants/tether_3x.yaml
+name: starling2max_tether3x
+
+tether:
+  rest_length: 3.0 # [m]
+  stiffness: 1500.0 # [N/m]
+  damping: 200.0 # [N s/m]
+  torsional_damping: 2.0e-4 # [N m s/rad]
+  gate_tension: 0.3 # [N]
+  drone_attach: # base_link frame. Exactly one of ring | points; the number of points sets the number of cables
+    ring:
+      count: 3
+      radius: 0.0289 # [m]
+      z: -0.02 # [m]
+      phase_deg: 0 # first point from +x, counter-clockwise
+
+payload:
+  shape: box
+  mass: 0.4 # [kg]
+  size: [0.2, 0.2, 0.05] # [m]
+  attach: # payload link frame, one point per cable (count and z default to the drone count and the top face)
+    ring:
+      radius_frac: 0.9 # of half the smaller top-face side
+      phase_deg: 0 # match drone_attach so the cables hang straight
+  spawn_offset: [0.5, 0.0] # [m] lies on the ground next to the drone (gazebo)
+
+gazebo:
+  drone_odom_topic: /starling2max_tether/drone/odom
+  payload_odom_topic: /starling2max_tether/payload/odom

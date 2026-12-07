@@ -29,11 +29,20 @@ def urdf_path(variant: str = "starling2max") -> Path:
         raise FileNotFoundError(f"{path} (known models: {model_names()})")
     return path
 
-def payload_urdf_path(variant: str = "starling2max_tether") -> Path:
-    return models_dir() / variant / "payload.urdf"
+def payload_urdf_path(variant: str) -> Path:
+    """ payload URDF of a tether variant, e.g. 'starling2max_tether3x' """
+    path = models_dir() / variant / "payload.urdf"
+    if not path.is_file():
+        raise FileNotFoundError(f"{path} (is {variant!r} a tether variant? known models: {model_names()})")
+    return path
 
-def tether_params(variant: str = "starling2max_tether") -> dict:
-    return dict(load_params(variant)["tether"])
+def tether_params(variant: str) -> dict:
+    """ resolved tether context of a tether variant: count, cables (drone, payload) xyz pairs, plugin params, payload """
+    from . import tether
+    t = tether.derive(load_params(variant))["tether"]
+    if t is None:
+        raise ValueError(f"{variant!r} has no tether section")
+    return t
 
 
 

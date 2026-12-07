@@ -2,7 +2,7 @@
 # THIS FILE IS REQUIRED FOR UAV_SIM TO DISCOVER THE VEHICLE
 
 schema: 1
-description: "ModalAI Starling 2 Max (starling2max_tether)"
+description: "ModalAI Starling 2 Max (starling2max_tether3x)"
 px4:
     airframe: 4900
 spawn:

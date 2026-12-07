@@ -11,10 +11,10 @@ tether:
     points:
       z: -0.007 # [m] shared z for [x, y] entries; a full [x, y, z] entry overrides it
       xyz: # [m] cable i attaches here and to payload point i
-        - [0.08502, 0.07206]
-        - [-0.08502, 0.07206]
-        - [-0.08502, -0.07206]
-        - [0.08502, -0.07206]
+        - [0.07206, 0.08502]
+        - [-0.07206, 0.08502]
+        - [-0.07206, -0.08502]
+        - [0.07206, -0.08502]
 
 payload:
   shape: box

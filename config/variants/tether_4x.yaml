@@ -9,12 +9,12 @@ tether:
   gate_tension: 0.3 # [N]
   drone_attach: # base_link frame. Exactly one of ring | points; the number of points sets the number of cables
     points:
-      z: -0.02 # [m] shared z for [x, y] entries; a full [x, y, z] entry overrides it
+      z: -0.007 # [m] shared z for [x, y] entries; a full [x, y, z] entry overrides it
       xyz: # [m] cable i attaches here and to payload point i
-        - [0.1, 0.1]
-        - [-0.1, 0.1]
-        - [-0.1, -0.1]
-        - [0.1, -0.1]
+        - [0.08502, 0.07206]
+        - [-0.08502, 0.07206]
+        - [-0.08502, -0.07206]
+        - [0.08502, -0.07206]
 
 payload:
   shape: box

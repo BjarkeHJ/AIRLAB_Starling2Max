@@ -1,0 +1,4 @@
+name: starling2max_arm_attach_bracket
+
+offset:
+  z: -0.007 # down from frame [m]

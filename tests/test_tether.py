@@ -95,11 +95,16 @@ def test_attach_frames_radial_yaw_and_brackets():
     p["tether"]["drone_attach"]["bracket"]["yaw"] = 90
     assert {round(math.degrees(f["rpy"][2])) for f in tether.attach_frames(p).values()} == {90}
 
+    p["tether"]["drone_attach"]["bracket"]["yaw"] = [10, 20, -30, 40.5]
+    assert [round(math.degrees(f["rpy"][2]), 6) for f in tether.attach_frames(p).values()] == [10, 20, -30, 40.5]
+
 
 @pytest.mark.parametrize("bracket, msg", [
     ([], "must be a mapping"),
     ({}, "mesh"),
     ({"mesh": "m.obj", "yaw": "Radial"}, "yaw"),
+    ({"mesh": "m.obj", "yaw": [1, 2, 3]}, "3 angles, but 4 attach points"),
+    ({"mesh": "m.obj", "yaw": [1, 2, 3, "x"]}, r"yaw\[3\]"),
     ({"mesh": "m.obj", "pose": [0, 0, 0]}, "pose"),
     ({"mesh": "m.obj", "color": "pink"}, "color"),
     ({"mesh": "m.obj", "scale": 2}, "unknown keys"),

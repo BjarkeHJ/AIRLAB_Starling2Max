@@ -9,7 +9,7 @@ tether:
   gate_tension: 0.3 # [N]
   drone_attach: # base_link frame. Exactly one of ring | points; the number of points sets the number of cables
     points:
-      z: -0.007 # [m] shared z for [x, y] entries; a full [x, y, z] entry overrides it
+      z: -0.0048 # [m] eyelet opening (bracket mesh origin) with the arm centred in the bracket channel. Shared z for [x, y] entries; a full [x, y, z] entry overrides it
       xyz: # [m] cable i attaches here and to payload point i
         - [0.07206, 0.08502]
         - [-0.07206, 0.08502]
@@ -17,7 +17,7 @@ tether:
         - [0.07206, -0.08502]
     bracket: #optional - visual only
       mesh: attach_bracket.obj
-      yaw: radial
+      yaw: [63.13, 116.87, -116.87, -63.13] # [deg] arm direction per point (arms are not radial: ~13 deg off)
       pose: [0, 0, 0, 0, 0, 0]
       color: red
 

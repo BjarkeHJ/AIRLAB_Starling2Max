@@ -83,16 +83,16 @@
         </plugin>
 
         <frame name="attach0" attached_to="base_link">
-            <pose relative_to="base_link">0.07206 0.08502 -0.007 0 0 0.867717</pose>
+            <pose relative_to="base_link">0.07206 0.08502 -0.0048 0 0 1.10183</pose>
         </frame>
         <frame name="attach1" attached_to="base_link">
-            <pose relative_to="base_link">-0.07206 0.08502 -0.007 0 0 2.27388</pose>
+            <pose relative_to="base_link">-0.07206 0.08502 -0.0048 0 0 2.03977</pose>
         </frame>
         <frame name="attach2" attached_to="base_link">
-            <pose relative_to="base_link">-0.07206 -0.08502 -0.007 0 0 -2.27388</pose>
+            <pose relative_to="base_link">-0.07206 -0.08502 -0.0048 0 0 -2.03977</pose>
         </frame>
         <frame name="attach3" attached_to="base_link">
-            <pose relative_to="base_link">0.07206 -0.08502 -0.007 0 0 -0.867717</pose>
+            <pose relative_to="base_link">0.07206 -0.08502 -0.0048 0 0 -1.10183</pose>
         </frame>
 
 <!-- slung payload: free body (no joint), held only by TetherPlugin.
@@ -348,7 +348,7 @@
     </gate_tension>
     <cable>
         <drone_attach>
-            0.07206 0.08502 -0.007
+            0.07206 0.08502 -0.0048
         </drone_attach>
         <payload_attach>
             0.0636396 0.0636396 0.025
@@ -356,7 +356,7 @@
     </cable>
     <cable>
         <drone_attach>
-            -0.07206 0.08502 -0.007
+            -0.07206 0.08502 -0.0048
         </drone_attach>
         <payload_attach>
             -0.0636396 0.0636396 0.025
@@ -364,7 +364,7 @@
     </cable>
     <cable>
         <drone_attach>
-            -0.07206 -0.08502 -0.007
+            -0.07206 -0.08502 -0.0048
         </drone_attach>
         <payload_attach>
             -0.0636396 -0.0636396 0.025
@@ -372,7 +372,7 @@
     </cable>
     <cable>
         <drone_attach>
-            0.07206 -0.08502 -0.007
+            0.07206 -0.08502 -0.0048
         </drone_attach>
         <payload_attach>
             0.0636396 -0.0636396 0.025
@@ -386,7 +386,7 @@
     <rest_length> 3</rest_length>
     <cable>
         <drone_attach>
-            0.07206 0.08502 -0.007
+            0.07206 0.08502 -0.0048
         </drone_attach>
         <payload_attach>
             0.0636396 0.0636396 0.025
@@ -394,7 +394,7 @@
     </cable>
     <cable>
         <drone_attach>
-            -0.07206 0.08502 -0.007
+            -0.07206 0.08502 -0.0048
         </drone_attach>
         <payload_attach>
             -0.0636396 0.0636396 0.025
@@ -402,7 +402,7 @@
     </cable>
     <cable>
         <drone_attach>
-            -0.07206 -0.08502 -0.007
+            -0.07206 -0.08502 -0.0048
         </drone_attach>
         <payload_attach>
             -0.0636396 -0.0636396 0.025
@@ -410,7 +410,7 @@
     </cable>
     <cable>
         <drone_attach>
-            0.07206 -0.08502 -0.007
+            0.07206 -0.08502 -0.0048
         </drone_attach>
         <payload_attach>
             0.0636396 -0.0636396 0.025

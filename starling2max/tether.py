@@ -146,7 +146,8 @@ def cables(p: dict) -> list[tuple[Point, Point]]:
 
 def bracket(p: dict) -> dict | None:
     """ optional tether.drone_attach.bracket (visual only), normalized to {mesh, yaw, pose, color}.
-    yaw: 'radial' (frame +x points outward from base_link z) or a fixed angle [deg] for every attach frame
+    yaw: 'radial' (frame +x points outward from base_link z), a fixed angle [deg] for every attach frame,
+         or a list of angles [deg], one per attach point (e.g. the arm directions when the arms are not radial)
     pose: mesh origin -> attach frame correction (x y z [m], roll pitch yaw [rad]) """
     br = p["tether"]["drone_attach"].get("bracket")
     if br is None:
@@ -161,8 +162,13 @@ def bracket(p: dict) -> dict | None:
     if not isinstance(mesh, str) or not mesh:
         raise ValueError(f"{where}.mesh: needs a mesh file name (in models/<base>/meshes/)")
     yaw = br.get("yaw", "radial")
-    if yaw != "radial":
-        yaw = _num(yaw, f"{where}.yaw (or 'radial')")
+    if isinstance(yaw, list):
+        n = len(drone_attach(p))
+        if len(yaw) != n:
+            raise ValueError(f"{where}.yaw: {len(yaw)} angles, but {n} attach points")
+        yaw = tuple(_num(v, f"{where}.yaw[{i}]") for i, v in enumerate(yaw))
+    elif yaw != "radial":
+        yaw = _num(yaw, f"{where}.yaw (or 'radial', or a list with one angle per point)")
     pose = br.get("pose", [0.0] * 6)
     if not isinstance(pose, list) or len(pose) != 6:
         raise ValueError(f"{where}.pose: need [x, y, z, roll, pitch, yaw], got {pose!r}")
@@ -174,7 +180,7 @@ def bracket(p: dict) -> dict | None:
 
 def attach_frames(p: dict) -> dict:
     """ drone attach points as named frames in base_link: {attach{i}: {xyz, rpy}}.
-    Yaw is radial (+x outward) unless bracket.yaw fixes it """
+    Yaw is radial (+x outward) unless bracket.yaw sets one angle or one per point """
     if "tether" not in p:
         return {}
     br = bracket(p)
@@ -182,6 +188,8 @@ def attach_frames(p: dict) -> dict:
     for i, (x, y, z) in enumerate(drone_attach(p)):
         if br is None or br["yaw"] == "radial":
             yaw = math.atan2(y, x) if math.hypot(x, y) > 1e-9 else 0.0
+        elif isinstance(br["yaw"], tuple):
+            yaw = math.radians(br["yaw"][i])
         else:
             yaw = math.radians(br["yaw"])
         out[f"attach{i}"] = {"xyz": (x, y, z), "rpy": (0.0, 0.0, round(yaw, 9) + 0.0)}

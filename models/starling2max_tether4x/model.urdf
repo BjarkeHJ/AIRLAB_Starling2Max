@@ -130,7 +130,7 @@
         </visual>
     </link>
     <joint name="attach0_joint" type="fixed">
-        <origin xyz="0.07206 0.08502 -0.007" rpy="0 0 0.867717"/>
+        <origin xyz="0.07206 0.08502 -0.0048" rpy="0 0 1.10183"/>
         <parent link="base_link"/>
         <child link="attach0_link"/>
     </joint>
@@ -145,7 +145,7 @@
         </visual>
     </link>
     <joint name="attach1_joint" type="fixed">
-        <origin xyz="-0.07206 0.08502 -0.007" rpy="0 0 2.27388"/>
+        <origin xyz="-0.07206 0.08502 -0.0048" rpy="0 0 2.03977"/>
         <parent link="base_link"/>
         <child link="attach1_link"/>
     </joint>
@@ -160,7 +160,7 @@
         </visual>
     </link>
     <joint name="attach2_joint" type="fixed">
-        <origin xyz="-0.07206 -0.08502 -0.007" rpy="0 0 -2.27388"/>
+        <origin xyz="-0.07206 -0.08502 -0.0048" rpy="0 0 -2.03977"/>
         <parent link="base_link"/>
         <child link="attach2_link"/>
     </joint>
@@ -175,7 +175,7 @@
         </visual>
     </link>
     <joint name="attach3_joint" type="fixed">
-        <origin xyz="0.07206 -0.08502 -0.007" rpy="0 0 -0.867717"/>
+        <origin xyz="0.07206 -0.08502 -0.0048" rpy="0 0 -1.10183"/>
         <parent link="base_link"/>
         <child link="attach3_link"/>
     </joint>

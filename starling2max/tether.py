@@ -6,6 +6,7 @@ import math
 import warnings
 
 from .drone import box_inertia, positive
+from .render import COLORS
 
 PAYLOAD_LINK = "payload" # genesis base link and gazebo link name
 PAYLOAD_MODEL = "payload" # gazebo nested model wrapping the payload link (gets its own OdometryPublisher)
@@ -143,11 +144,56 @@ def cables(p: dict) -> list[tuple[Point, Point]]:
     d_att = drone_attach(p)
     return list(zip(d_att, payload_attach(p, len(d_att))))
 
+def bracket(p: dict) -> dict | None:
+    """ optional tether.drone_attach.bracket (visual only), normalized to {mesh, yaw, pose, color}.
+    yaw: 'radial' (frame +x points outward from base_link z) or a fixed angle [deg] for every attach frame
+    pose: mesh origin -> attach frame correction (x y z [m], roll pitch yaw [rad]) """
+    br = p["tether"]["drone_attach"].get("bracket")
+    if br is None:
+        return None
+    where = "tether.drone_attach.bracket"
+    if not isinstance(br, dict):
+        raise ValueError(f"{where}: must be a mapping")
+    unknown = set(br) - {"mesh", "yaw", "pose", "color"}
+    if unknown:
+        raise ValueError(f"{where}: unknown keys {sorted(unknown)}")
+    mesh = br.get("mesh")
+    if not isinstance(mesh, str) or not mesh:
+        raise ValueError(f"{where}.mesh: needs a mesh file name (in models/<base>/meshes/)")
+    yaw = br.get("yaw", "radial")
+    if yaw != "radial":
+        yaw = _num(yaw, f"{where}.yaw (or 'radial')")
+    pose = br.get("pose", [0.0] * 6)
+    if not isinstance(pose, list) or len(pose) != 6:
+        raise ValueError(f"{where}.pose: need [x, y, z, roll, pitch, yaw], got {pose!r}")
+    pose = tuple(_num(v, f"{where}.pose") for v in pose)
+    color = br.get("color", "grey")
+    if color not in COLORS:
+        raise ValueError(f"{where}.color: must be one of {sorted(COLORS)}, got {color!r}")
+    return {"mesh": mesh, "yaw": yaw, "pose": pose, "color": color}
+
 def attach_frames(p: dict) -> dict:
-    """ drone attach points as named frames {attach{i}: {xyz}} """
+    """ drone attach points as named frames in base_link: {attach{i}: {xyz, rpy}}.
+    Yaw is radial (+x outward) unless bracket.yaw fixes it """
     if "tether" not in p:
         return {}
-    return {f"attach{i}": {"xyz": xyz} for i, xyz in enumerate(drone_attach(p))}
+    br = bracket(p)
+    out = {}
+    for i, (x, y, z) in enumerate(drone_attach(p)):
+        if br is None or br["yaw"] == "radial":
+            yaw = math.atan2(y, x) if math.hypot(x, y) > 1e-9 else 0.0
+        else:
+            yaw = math.radians(br["yaw"])
+        out[f"attach{i}"] = {"xyz": (x, y, z), "rpy": (0.0, 0.0, round(yaw, 9) + 0.0)}
+    return out
+
+def brackets(p: dict) -> list[dict]:
+    """ one bracket visual per attach frame (empty without tether.drone_attach.bracket):
+    {name, frame, mesh, pose, color}, pose relative to the attach frame """
+    br = bracket(p)
+    if br is None:
+        return []
+    return [{"name": f"{frame}_bracket", "frame": frame, **br} for frame in attach_frames(p)]
 
 def payload_visuals(size) -> list[dict]:
     """ Box body + top panel + arrow pointing to +x (heading marker). All boxes: {name, xyz, rpy, size, color} """
@@ -187,6 +233,7 @@ def derive(p: dict) -> dict:
         "params": {k: t[k] for k in PLUGIN_PARAMS},
         "cables": pairs,
         "plugins":  PLUGINS,
+        "brackets": brackets(p),
         "mass_eff": m_d * m_p / (m_d + m_p), # info/tests, the plugin computes its own from the SDF
         "payload": {
             "model": PAYLOAD_MODEL,
@@ -229,6 +276,7 @@ def validate(p: dict) -> None:
 
     try:
         pairs = cables(p)
+        bracket(p)
     except ValueError as e:
         raise ValueError(f"{where}: {e}") from None
 

@@ -15,6 +15,11 @@ tether:
         - [-0.07206, 0.08502]
         - [-0.07206, -0.08502]
         - [0.07206, -0.08502]
+    bracket: #optional - visual only
+      mesh: attach_bracket.obj
+      yaw: radial
+      pose: [0, 0, 0, 0, 0, 0]
+      color: red
 
 payload:
   shape: box

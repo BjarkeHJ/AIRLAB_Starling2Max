@@ -4,7 +4,7 @@
 
     <properties kf="{{ kf | num }}" km="{{ km | num }}"/>
 
-    {% for color in ("grey", "red", "green") %}
+    {% for color in ("grey", "red", "green", "blue") %}
     <material name="{{ color }}">
         <color rgba="{{ color | rgba }}"/>
     </material>
@@ -55,9 +55,25 @@
 {% endfor %}
 
 {% for frame, spec in frames.items() %}
+    {% set frame_brackets = tether.brackets | selectattr("frame", "equalto", frame) | list if tether else [] %}
+    {% if frame_brackets %}
+    <link name="{{ frame }}_link">
+        {% for b in frame_brackets %}
+        <!-- attach bracket: visual only -->
+        <visual name="{{ b.name }}_visual">
+            <origin xyz="{{ b.pose[:3] | vec }}" rpy="{{ b.pose[3:] | vec }}"/>
+            <geometry>
+                <mesh filename="../{{ base_model }}/meshes/{{ b.mesh }}" scale="{{ mesh_scale | vec }}"/>
+            </geometry>
+            <material name="{{ b.color }}"/>
+        </visual>
+        {% endfor %}
+    </link>
+    {% else %}
     <link name="{{ frame }}_link"/>
+    {% endif %}
     <joint name="{{ frame }}_joint" type="fixed">
-        <origin xyz="{{ spec.xyz | vec }}" rpy="0 0 0"/>
+        <origin xyz="{{ spec.xyz | vec }}" rpy="{{ spec.rpy | default((0, 0, 0)) | vec }}"/>
         <parent link="base_link"/>
         <child link="{{ frame }}_link"/>
     </joint>

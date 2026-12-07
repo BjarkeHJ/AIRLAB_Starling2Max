@@ -83,16 +83,16 @@
         </plugin>
 
         <frame name="attach0" attached_to="base_link">
-            <pose relative_to="base_link">0.1 0.1 -0.02 0 0 0</pose>
+            <pose relative_to="base_link">0.07206 0.08502 -0.007 0 0 0.867717</pose>
         </frame>
         <frame name="attach1" attached_to="base_link">
-            <pose relative_to="base_link">-0.1 0.1 -0.02 0 0 0</pose>
+            <pose relative_to="base_link">-0.07206 0.08502 -0.007 0 0 2.27388</pose>
         </frame>
         <frame name="attach2" attached_to="base_link">
-            <pose relative_to="base_link">-0.1 -0.1 -0.02 0 0 0</pose>
+            <pose relative_to="base_link">-0.07206 -0.08502 -0.007 0 0 -2.27388</pose>
         </frame>
         <frame name="attach3" attached_to="base_link">
-            <pose relative_to="base_link">0.1 -0.1 -0.02 0 0 0</pose>
+            <pose relative_to="base_link">0.07206 -0.08502 -0.007 0 0 -0.867717</pose>
         </frame>
 
 <!-- slung payload: free body (no joint), held only by TetherPlugin.
@@ -215,6 +215,119 @@
 </plugin>
 </model>
 
+<!-- attach bracket at attach0: visual only (no collision, negligible mass), fixed to base_link -->
+<link name="attach0_bracket">
+    <pose relative_to="attach0">0 0 0 0 0 0</pose>
+    <inertial>
+        <mass>1e-6</mass>
+        <inertia>
+            <ixx>1e-9</ixx>
+            <iyy>1e-9</iyy>
+            <izz>1e-9</izz>
+        </inertia>
+    </inertial>
+    <visual name="attach0_bracket_visual">
+        <geometry>
+            <mesh>
+                <scale>0.001 0.001 0.001</scale>
+                <uri>model://starling2max_base/meshes/attach_bracket.obj</uri>
+            </mesh>
+        </geometry>
+        <material>
+            <ambient>0.8 0 0 1</ambient>
+            <diffuse>0.8 0 0 1</diffuse>
+        </material>
+    </visual>
+</link>
+<joint name="attach0_bracket_joint" type="fixed">
+    <parent>base_link</parent>
+    <child>attach0_bracket</child>
+</joint>
+<!-- attach bracket at attach1: visual only (no collision, negligible mass), fixed to base_link -->
+<link name="attach1_bracket">
+    <pose relative_to="attach1">0 0 0 0 0 0</pose>
+    <inertial>
+        <mass>1e-6</mass>
+        <inertia>
+            <ixx>1e-9</ixx>
+            <iyy>1e-9</iyy>
+            <izz>1e-9</izz>
+        </inertia>
+    </inertial>
+    <visual name="attach1_bracket_visual">
+        <geometry>
+            <mesh>
+                <scale>0.001 0.001 0.001</scale>
+                <uri>model://starling2max_base/meshes/attach_bracket.obj</uri>
+            </mesh>
+        </geometry>
+        <material>
+            <ambient>0.8 0 0 1</ambient>
+            <diffuse>0.8 0 0 1</diffuse>
+        </material>
+    </visual>
+</link>
+<joint name="attach1_bracket_joint" type="fixed">
+    <parent>base_link</parent>
+    <child>attach1_bracket</child>
+</joint>
+<!-- attach bracket at attach2: visual only (no collision, negligible mass), fixed to base_link -->
+<link name="attach2_bracket">
+    <pose relative_to="attach2">0 0 0 0 0 0</pose>
+    <inertial>
+        <mass>1e-6</mass>
+        <inertia>
+            <ixx>1e-9</ixx>
+            <iyy>1e-9</iyy>
+            <izz>1e-9</izz>
+        </inertia>
+    </inertial>
+    <visual name="attach2_bracket_visual">
+        <geometry>
+            <mesh>
+                <scale>0.001 0.001 0.001</scale>
+                <uri>model://starling2max_base/meshes/attach_bracket.obj</uri>
+            </mesh>
+        </geometry>
+        <material>
+            <ambient>0.8 0 0 1</ambient>
+            <diffuse>0.8 0 0 1</diffuse>
+        </material>
+    </visual>
+</link>
+<joint name="attach2_bracket_joint" type="fixed">
+    <parent>base_link</parent>
+    <child>attach2_bracket</child>
+</joint>
+<!-- attach bracket at attach3: visual only (no collision, negligible mass), fixed to base_link -->
+<link name="attach3_bracket">
+    <pose relative_to="attach3">0 0 0 0 0 0</pose>
+    <inertial>
+        <mass>1e-6</mass>
+        <inertia>
+            <ixx>1e-9</ixx>
+            <iyy>1e-9</iyy>
+            <izz>1e-9</izz>
+        </inertia>
+    </inertial>
+    <visual name="attach3_bracket_visual">
+        <geometry>
+            <mesh>
+                <scale>0.001 0.001 0.001</scale>
+                <uri>model://starling2max_base/meshes/attach_bracket.obj</uri>
+            </mesh>
+        </geometry>
+        <material>
+            <ambient>0.8 0 0 1</ambient>
+            <diffuse>0.8 0 0 1</diffuse>
+        </material>
+    </visual>
+</link>
+<joint name="attach3_bracket_joint" type="fixed">
+    <parent>base_link</parent>
+    <child>attach3_bracket</child>
+</joint>
+
 <plugin filename="TetherPlugin" name="tether_plugin::TetherPlugin">
     <drone_link>base_link</drone_link>
     <payload_link>payload::payload</payload_link>
@@ -235,7 +348,7 @@
     </gate_tension>
     <cable>
         <drone_attach>
-            0.1 0.1 -0.02
+            0.07206 0.08502 -0.007
         </drone_attach>
         <payload_attach>
             0.0636396 0.0636396 0.025
@@ -243,7 +356,7 @@
     </cable>
     <cable>
         <drone_attach>
-            -0.1 0.1 -0.02
+            -0.07206 0.08502 -0.007
         </drone_attach>
         <payload_attach>
             -0.0636396 0.0636396 0.025
@@ -251,7 +364,7 @@
     </cable>
     <cable>
         <drone_attach>
-            -0.1 -0.1 -0.02
+            -0.07206 -0.08502 -0.007
         </drone_attach>
         <payload_attach>
             -0.0636396 -0.0636396 0.025
@@ -259,7 +372,7 @@
     </cable>
     <cable>
         <drone_attach>
-            0.1 -0.1 -0.02
+            0.07206 -0.08502 -0.007
         </drone_attach>
         <payload_attach>
             0.0636396 -0.0636396 0.025
@@ -273,7 +386,7 @@
     <rest_length> 3</rest_length>
     <cable>
         <drone_attach>
-            0.1 0.1 -0.02
+            0.07206 0.08502 -0.007
         </drone_attach>
         <payload_attach>
             0.0636396 0.0636396 0.025
@@ -281,7 +394,7 @@
     </cable>
     <cable>
         <drone_attach>
-            -0.1 0.1 -0.02
+            -0.07206 0.08502 -0.007
         </drone_attach>
         <payload_attach>
             -0.0636396 0.0636396 0.025
@@ -289,7 +402,7 @@
     </cable>
     <cable>
         <drone_attach>
-            -0.1 -0.1 -0.02
+            -0.07206 -0.08502 -0.007
         </drone_attach>
         <payload_attach>
             -0.0636396 -0.0636396 0.025
@@ -297,7 +410,7 @@
     </cable>
     <cable>
         <drone_attach>
-            0.1 -0.1 -0.02
+            0.07206 -0.08502 -0.007
         </drone_attach>
         <payload_attach>
             0.0636396 -0.0636396 0.025

@@ -13,6 +13,9 @@
     <material name="green">
         <color rgba="0 0.8 0 1"/>
     </material>
+    <material name="blue">
+        <color rgba="0 0 0.8 1"/>
+    </material>
 
     <link name="base_link">
         <inertial>
@@ -124,13 +127,13 @@
     </joint>
     <link name="attach1_link"/>
     <joint name="attach1_joint" type="fixed">
-        <origin xyz="-0.01445 0.0250281 -0.02" rpy="0 0 0"/>
+        <origin xyz="-0.01445 0.0250281 -0.02" rpy="0 0 2.0944"/>
         <parent link="base_link"/>
         <child link="attach1_link"/>
     </joint>
     <link name="attach2_link"/>
     <joint name="attach2_joint" type="fixed">
-        <origin xyz="-0.01445 -0.0250281 -0.02" rpy="0 0 0"/>
+        <origin xyz="-0.01445 -0.0250281 -0.02" rpy="0 0 -2.0944"/>
         <parent link="base_link"/>
         <child link="attach2_link"/>
     </joint>

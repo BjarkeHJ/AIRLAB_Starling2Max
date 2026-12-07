@@ -2,11 +2,12 @@
 """ attach layouts (ring | points), cable pairing and tether validation """
 
 import copy
+import math
 
 import pytest
 
 from starling2max import generate, tether
-from starling2max.params import load_params, model_names
+from starling2max.params import REPO_ROOT, load_params, model_names
 
 TETHER_VARIANTS = [n for n in model_names() if "tether" in load_params(n)]
 
@@ -71,6 +72,42 @@ def test_payload_phase_mismatch_warns():
     p = copy.deepcopy(load_params("starling2max_tether4x"))
     p["payload"]["attach"]["ring"]["phase_deg"] = 0
     with pytest.warns(UserWarning, match="directions differ"):
+        tether.validate(p)
+
+
+@pytest.mark.parametrize("name", TETHER_VARIANTS)
+def test_bracket_meshes_exist(name):
+    base_meshes = REPO_ROOT / "models" / f"{load_params()['name']}_base" / "meshes"
+    for b in tether.brackets(load_params(name)):
+        assert (base_meshes / b["mesh"]).is_file(), f"{name}: bracket mesh {b['mesh']} not in {base_meshes}"
+
+
+def test_attach_frames_radial_yaw_and_brackets():
+    p = copy.deepcopy(load_params("starling2max_tether4x"))
+    p["tether"]["drone_attach"]["bracket"] = {"mesh": "m.obj"}
+    frames = tether.attach_frames(p)
+    assert [round(math.degrees(f["rpy"][2])) for f in frames.values()] == [50, 130, -130, -50]
+    br = tether.brackets(p)
+    assert [b["frame"] for b in br] == list(frames)
+    assert br[0] == {"name": "attach0_bracket", "frame": "attach0", "mesh": "m.obj",
+                     "yaw": "radial", "pose": (0.0,) * 6, "color": "grey"}
+
+    p["tether"]["drone_attach"]["bracket"]["yaw"] = 90
+    assert {round(math.degrees(f["rpy"][2])) for f in tether.attach_frames(p).values()} == {90}
+
+
+@pytest.mark.parametrize("bracket, msg", [
+    ([], "must be a mapping"),
+    ({}, "mesh"),
+    ({"mesh": "m.obj", "yaw": "Radial"}, "yaw"),
+    ({"mesh": "m.obj", "pose": [0, 0, 0]}, "pose"),
+    ({"mesh": "m.obj", "color": "pink"}, "color"),
+    ({"mesh": "m.obj", "scale": 2}, "unknown keys"),
+])
+def test_bad_bracket_raises(bracket, msg):
+    p = copy.deepcopy(load_params("starling2max_tether4x"))
+    p["tether"]["drone_attach"]["bracket"] = bracket
+    with pytest.raises(ValueError, match=msg):
         tether.validate(p)
 
 

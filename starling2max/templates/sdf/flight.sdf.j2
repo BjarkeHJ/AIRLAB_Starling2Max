@@ -36,7 +36,7 @@
         {% if frames %}
         {% for frame, spec in frames.items() %}
         <frame name="{{ frame }}" attached_to="base_link">
-            <pose relative_to="base_link">{{ spec.xyz | vec }} 0 0 0</pose>
+            <pose relative_to="base_link">{{ spec.xyz | vec }} {{ spec.rpy | default((0, 0, 0)) | vec }}</pose>
         </frame>
         {% endfor %}
         {% endif %}

@@ -58,6 +58,37 @@
 </plugin>
 </model>
 
+{% for b in tether.brackets %}
+<!-- attach bracket at {{ b.frame }}: visual only (no collision, negligible mass), fixed to base_link -->
+<link name="{{ b.name }}">
+    <pose relative_to="{{ b.frame }}">{{ b.pose | vec }}</pose>
+    <inertial>
+        <mass>1e-6</mass>
+        <inertia>
+            <ixx>1e-9</ixx>
+            <iyy>1e-9</iyy>
+            <izz>1e-9</izz>
+        </inertia>
+    </inertial>
+    <visual name="{{ b.name }}_visual">
+        <geometry>
+            <mesh>
+                <scale>{{ mesh_scale | vec }}</scale>
+                <uri>model://{{ base_model }}/meshes/{{ b.mesh }}</uri>
+            </mesh>
+        </geometry>
+        <material>
+            <ambient>{{ b.color | rgba }}</ambient>
+            <diffuse>{{ b.color | rgba }}</diffuse>
+        </material>
+    </visual>
+</link>
+<joint name="{{ b.name }}_joint" type="fixed">
+    <parent>base_link</parent>
+    <child>{{ b.name }}</child>
+</joint>
+{% endfor %}
+
 <plugin filename="TetherPlugin" name="tether_plugin::TetherPlugin">
     <drone_link>base_link</drone_link>
     <payload_link>{{ pl.scoped_link }}</payload_link>

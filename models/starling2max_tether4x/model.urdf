@@ -13,6 +13,9 @@
     <material name="green">
         <color rgba="0 0.8 0 1"/>
     </material>
+    <material name="blue">
+        <color rgba="0 0 0.8 1"/>
+    </material>
 
     <link name="base_link">
         <inertial>
@@ -116,27 +119,63 @@
         <child link="prop3_link"/>
     </joint>
 
-    <link name="attach0_link"/>
+    <link name="attach0_link">
+        <!-- attach bracket: visual only -->
+        <visual name="attach0_bracket_visual">
+            <origin xyz="0 0 0" rpy="0 0 0"/>
+            <geometry>
+                <mesh filename="../starling2max_base/meshes/attach_bracket.obj" scale="0.001 0.001 0.001"/>
+            </geometry>
+            <material name="red"/>
+        </visual>
+    </link>
     <joint name="attach0_joint" type="fixed">
-        <origin xyz="0.1 0.1 -0.02" rpy="0 0 0"/>
+        <origin xyz="0.07206 0.08502 -0.007" rpy="0 0 0.867717"/>
         <parent link="base_link"/>
         <child link="attach0_link"/>
     </joint>
-    <link name="attach1_link"/>
+    <link name="attach1_link">
+        <!-- attach bracket: visual only -->
+        <visual name="attach1_bracket_visual">
+            <origin xyz="0 0 0" rpy="0 0 0"/>
+            <geometry>
+                <mesh filename="../starling2max_base/meshes/attach_bracket.obj" scale="0.001 0.001 0.001"/>
+            </geometry>
+            <material name="red"/>
+        </visual>
+    </link>
     <joint name="attach1_joint" type="fixed">
-        <origin xyz="-0.1 0.1 -0.02" rpy="0 0 0"/>
+        <origin xyz="-0.07206 0.08502 -0.007" rpy="0 0 2.27388"/>
         <parent link="base_link"/>
         <child link="attach1_link"/>
     </joint>
-    <link name="attach2_link"/>
+    <link name="attach2_link">
+        <!-- attach bracket: visual only -->
+        <visual name="attach2_bracket_visual">
+            <origin xyz="0 0 0" rpy="0 0 0"/>
+            <geometry>
+                <mesh filename="../starling2max_base/meshes/attach_bracket.obj" scale="0.001 0.001 0.001"/>
+            </geometry>
+            <material name="red"/>
+        </visual>
+    </link>
     <joint name="attach2_joint" type="fixed">
-        <origin xyz="-0.1 -0.1 -0.02" rpy="0 0 0"/>
+        <origin xyz="-0.07206 -0.08502 -0.007" rpy="0 0 -2.27388"/>
         <parent link="base_link"/>
         <child link="attach2_link"/>
     </joint>
-    <link name="attach3_link"/>
+    <link name="attach3_link">
+        <!-- attach bracket: visual only -->
+        <visual name="attach3_bracket_visual">
+            <origin xyz="0 0 0" rpy="0 0 0"/>
+            <geometry>
+                <mesh filename="../starling2max_base/meshes/attach_bracket.obj" scale="0.001 0.001 0.001"/>
+            </geometry>
+            <material name="red"/>
+        </visual>
+    </link>
     <joint name="attach3_joint" type="fixed">
-        <origin xyz="0.1 -0.1 -0.02" rpy="0 0 0"/>
+        <origin xyz="0.07206 -0.08502 -0.007" rpy="0 0 -0.867717"/>
         <parent link="base_link"/>
         <child link="attach3_link"/>
     </joint>
